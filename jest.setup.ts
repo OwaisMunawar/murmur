@@ -4,6 +4,9 @@
 import 'react-native-gesture-handler/jestSetup';
 import 'react-native-reanimated/mock';
 
+// Gesture Handler 3 reaches into the Worklets runtime, which only exists on device.
+jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+
 jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default,
