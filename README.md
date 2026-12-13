@@ -3,7 +3,7 @@
 A private voice journal for iOS and Android where nothing leaves the phone. Speak, and on-device Whisper transcribes; an on-device language model writes a title, summary, tags and to-dos; and **Ask your notes** answers questions across every note, with citations, using on-device embeddings.
 
 [![CI](https://github.com/OwaisMunawar/murmur/actions/workflows/ci.yml/badge.svg)](https://github.com/OwaisMunawar/murmur/actions/workflows/ci.yml)
-[![Expo SDK 57](https://img.shields.io/badge/Expo_SDK-57-000020?logo=expo&logoColor=white)](https://docs.expo.dev/versions/v57.0.0/)
+[![Expo SDK 58](https://img.shields.io/badge/Expo_SDK-58-000020?logo=expo&logoColor=white)](https://docs.expo.dev/versions/v58.0.0/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6C5CE7)](LICENSE)
 ![100% on-device AI](https://img.shields.io/badge/AI-100%25_on--device-2F9E6E)
 
@@ -67,15 +67,15 @@ The decisions behind all of this, with the alternatives that were rejected, are 
 
 | Area         | Choice                                                                                                                                                   |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| App          | Expo SDK 57 (React Native 0.86, React 19.2, New Architecture), Expo Router, React Compiler, development build                                            |
+| App          | Expo SDK 58 (React Native 0.88, React 19.2, New Architecture), Expo Router, React Compiler, development build                                            |
 | On-device AI | `react-native-executorch` 0.10.4 (XNNPACK backend): Whisper Tiny, LFM2.5 350M, multi-qa MiniLM L6                                                        |
 | Storage      | `@op-engineering/op-sqlite` 18.2 with FTS5 and sqlite-vec, versioned migrations                                                                          |
 | Audio        | `expo-audio` (PCM capture stream, playback)                                                                                                              |
-| UI           | `@shopify/react-native-skia` 2.13, Reanimated 4.5, `@legendapp/list` 3.6, `expo-symbols`, design tokens with light and dark themes                       |
+| UI           | `@shopify/react-native-skia` 2.13, Reanimated 4.7, `@legendapp/list` 3.6, `expo-symbols`, design tokens with light and dark themes                       |
 | Validation   | zod 4, jsonrepair                                                                                                                                        |
 | Quality      | TypeScript strict with `noUncheckedIndexedAccess`, ESLint (eslint-config-expo) and Prettier, Jest (jest-expo) with real SQLite, Testing Library, Maestro |
 
-Reanimated is on 4.5 rather than 4.7 on purpose: 4.7 needs react-native-worklets 0.13, while SDK 57's expo-modules-core and ExecuTorch 0.10.4 both cap worklets below that (ADR-008).
+Reanimated and Worklets follow the versions Expo SDK 58 ships, and ExecuTorch is on a release that accepts them (ADR-008).
 
 ## Quick start
 

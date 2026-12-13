@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react-native';
 import { type ReactElement } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { buildServices, type AppServices } from '@/composition/AppServices';
@@ -49,12 +50,14 @@ export async function createTestServices({
 
 export async function renderWithServices(ui: ReactElement, services: AppServices) {
   return await render(
-    <SafeAreaProvider>
-      <ThemeProvider scheme="light">
-        <ServicesProvider services={services}>
-          <ToastProvider>{ui}</ToastProvider>
-        </ServicesProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>,
+    <GestureHandlerRootView>
+      <SafeAreaProvider>
+        <ThemeProvider scheme="light">
+          <ServicesProvider services={services}>
+            <ToastProvider>{ui}</ToastProvider>
+          </ServicesProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>,
   );
 }

@@ -26,7 +26,7 @@ export function createFileAudioStore(): AudioStore {
       if (!folder.exists) folder.create({ intermediates: true });
       const relative = `${FOLDER}/${noteId}.wav`;
       const file = new File(Paths.document, relative);
-      file.write(encodeWav(samples, sampleRate));
+      await file.write(encodeWav(samples, sampleRate));
       return relative;
     },
     async read(relativePath) {

@@ -122,11 +122,11 @@ After these changes, the most recent recordings got complete JSON on the first a
 
 **Trade-off.** WAV is about 32 KB per second, so a 10-minute note is about 19 MB. Compressing old recordings is a possible later step.
 
-### ADR-008: Reanimated 4.5 rather than 4.7
+### ADR-008: Follow the SDK's Reanimated and Worklets versions
 
-**Decision.** `react-native-reanimated` 4.5.1 with `react-native-worklets` 0.10.1, the versions Expo SDK 57 ships.
+**Decision.** `react-native-reanimated` 4.7.1 with `react-native-worklets` 0.13.0, the versions Expo SDK 58 ships, and `react-native-executorch` 0.10.7.
 
-**Why.** Reanimated 4.7 requires worklets 0.13. SDK 57's expo-modules-core accepts worklets only up to 0.10, and ExecuTorch 0.10.4 accepts `>=0.10 <0.13`. Two packages built against different worklets versions would mean two incompatible native runtimes. 4.5 is the release all three agree on, and nothing in Murmur needs 4.7.
+**Why.** Packages built against different worklets versions mean incompatible native runtimes, so every consumer has to agree. ExecuTorch 0.10.7 accepts `>=0.10 <0.14`, which lets the app follow the SDK. Under SDK 57 the same rule kept Reanimated on 4.5.
 
 ### ADR-009: XNNPACK everywhere
 
